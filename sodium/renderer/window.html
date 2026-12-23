@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Sodium</title>
+<style>
+  body{margin:0;background:#080c16;color:#e5e7eb;font:13px system-ui,sans-serif;overflow:hidden;user-select:none}
+  .row{display:flex;gap:4px;height:38px;align-items:center;padding:0 6px}
+  #tabs{display:flex;gap:4px;min-width:0;overflow:hidden}
+  .tab{display:flex;align-items:center;gap:6px;width:170px;min-width:60px;padding:4px 4px 4px 10px;border-radius:8px;background:#111827}
+  .tab.on{background:#1f2a44}
+  .tab span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  button{background:none;border:0;color:inherit;border-radius:6px;min-width:26px;height:26px;cursor:pointer}
+  button:hover{background:#2a3654}
+  button:disabled{opacity:.3;background:none}
+  input{flex:1;background:#111827;color:inherit;border:1px solid #2a3654;border-radius:999px;padding:5px 14px;outline:none}
+  input:focus{border-color:#3b82f6}
+</style>
+</head>
+<body>
+<div class="row"><div id="tabs"></div><button id="new" title="New tab">+</button></div>
+<div class="row"><button id="back" title="Back">←</button><button id="forward" title="Forward">→</button><button id="reload" title="Reload">↻</button><input id="addr" placeholder="Search Google or type a URL" spellcheck="false" autocomplete="off"></div>
+<script src="window.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Terminal</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<div class="tb">
+  <div class="lights">
+    <button class="dot red" id="close" title="Close the terminal panel"></button>
+    <span class="dot yellow"></span>
+    <span class="dot green"></span>
+  </div>
+  <div class="ttl" id="ttl">Terminal</div>
+  <div class="acts">
+    <button id="pi" title="Type pi and press Enter">pi</button>
+    <button id="pisetup" title="Install Pi's popular extensions and Playwright">Pi setup</button>
+    <button id="opencode" title="Type opencode and press Enter">opencode</button>
+    <button id="restart" title="Start a fresh session">Restart</button>
+  </div>
+</div>
+<div id="term"></div>
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="vendor/addon-unicode11.js"></script>
+<script src="terminal.js"></script>
+</body>
+</html>

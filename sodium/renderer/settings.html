@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Settings</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div class="sx">
+  <nav class="sx-nav" aria-label="Settings categories">
+    <div class="sx-title">Settings</div>
+    <button class="sx-nav-btn" data-cat="appearance"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18" opacity=".0"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg><span>Appearance</span></button><button class="sx-nav-btn" data-cat="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/></svg><span>Privacy and security</span></button><button class="sx-nav-btn" data-cat="network"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/></svg><span>VPN and network</span></button><button class="sx-nav-btn" data-cat="performance"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/></svg><span>Performance</span></button><button class="sx-nav-btn" data-cat="passwords"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Passwords and autofill</span></button><button class="sx-nav-btn" data-cat="ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span>AI assistant</span></button><button class="sx-nav-btn" data-cat="terminal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M13 15h4"/></svg><span>Terminal</span></button><button class="sx-nav-btn" data-cat="workspaces"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Workspaces and extensions</span></button><button class="sx-nav-btn" data-cat="shortcuts"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg><span>Shortcuts and gestures</span></button><button class="sx-nav-btn" data-cat="backup"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Backup and sync</span></button><button class="sx-nav-btn" data-cat="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About Sodium</span></button>
+  </nav>
+  <div class="sx-main">
+    <div class="sx-bar"><input id="sx-search" type="search" placeholder="Search settings" autocomplete="off" spellcheck="false"><span id="sx-count"></span></div>
+    <h1 id="sx-heading"></h1>
+  <section id="appearance" data-cat="appearance">
+    <h2>Appearance</h2>
+    <div class="row"><span>Accent colour</span><input type="color" id="accent"></div>
+    <div class="row"><div><div>Tab bar</div><div class="sub">Horizontal tabs along the top, or vertical tabs in a column on the left (long titles stay readable and many tabs fit). In the vertical column, the arrow button collapses it to icons. Shortcut: Ctrl/Cmd+Shift+,</div></div><select id="tabLayout" class="sel"><option value="horizontal">Horizontal (top)</option><option value="vertical">Vertical (left)</option></select></div>
+    <div class="row"><div><div>Bookmarks bar</div><div class="sub">Show your bookmarks under the address bar.</div></div><input type="checkbox" class="tg" id="bar"></div>
+  
+  </section>
+  <section id="sidebar" data-cat="appearance">
+    <h2>Sidebar apps</h2>
+    <div class="row"><div><div>Open apps as</div><div class="sub">Split screen shrinks the page beside the app. Overlay floats the app over the page. Drag the edge to resize either way.</div></div><select id="panelMode" class="sel"><option value="split">Split screen</option><option value="overlay">Overlay</option></select></div>
+    <div class="row"><span>Discord</span><input type="checkbox" class="tg" data-app="discord"></div>
+    <div class="row"><span>YouTube</span><input type="checkbox" class="tg" data-app="youtube"></div>
+    <div class="row"><span>Wikipedia</span><input type="checkbox" class="tg" data-app="wikipedia"></div>
+    <div class="row"><span>Claude</span><input type="checkbox" class="tg" data-app="claude"></div>
+    <div class="row"><span>Perplexity</span><input type="checkbox" class="tg" data-app="perplexity"></div>
+    <div class="row"><span>GitHub</span><input type="checkbox" class="tg" data-app="github"></div>
+    <div class="row"><span>Spotify</span><input type="checkbox" class="tg" data-app="spotify"></div>
+    <div class="row"><span>Z.ai</span><input type="checkbox" class="tg" data-app="zai"></div>
+    <div class="row"><span>Gmail</span><input type="checkbox" class="tg" data-app="gmail"></div>
+  
+  </section>
+  <section id="privacy" data-cat="privacy">
+    <h2>Privacy</h2>
+    <div class="row"><div><div>Search suggestions</div><div class="sub">Sends what you type in the address bar to Google to show suggestions.</div></div><input type="checkbox" class="tg" id="suggest"></div>
+    <div class="row"><div><div>Clear browsing data</div><div class="sub">Signs you out of sites and removes cookies, storage and cache for tabs.</div></div><button class="btn" id="clear">Clear data</button></div>
+    <div class="msg" id="msg" style="padding:0 0 12px"></div>
+  
+  </section>
+  <section id="ads" data-cat="privacy">
+    <h2>Ad blocker and trackers</h2>
+    <div class="row"><div><div>Ad blocker</div><div class="sub">Blocks known ad and tracking servers and hides Google ad slots.</div></div><input type="checkbox" class="tg" id="adblock"></div>
+    <div class="row"><div><div>Hide leftover ad spaces</div><div class="sub">Removes the empty boxes and "Advertisement" labels that blocking requests can leave behind (cosmetic filtering).</div></div><input type="checkbox" class="tg" id="adCosmetic"></div>
+    <div class="row"><div><div>EasyList</div><div class="sub">The standard list of ad servers and banners.</div></div><input type="checkbox" class="tg" id="adl-easylist"></div>
+    <div class="row"><div><div>EasyPrivacy</div><div class="sub">Trackers and analytics scripts.</div></div><input type="checkbox" class="tg" id="adl-easyprivacy"></div>
+    <div class="row"><div><div>Peter Lowe's ad servers</div><div class="sub">A short, fast list of known ad and tracking hosts.</div></div><input type="checkbox" class="tg" id="adl-peterlowe"></div>
+    <div class="row"><div><div>uBlock Origin's filters</div><div class="sub">Extra rules from the uBlock Origin project (larger; more coverage, a little more memory).</div></div><input type="checkbox" class="tg" id="adl-ubo"></div>
+    <div class="row"><div><div>Filter lists</div><div class="sub" id="ads-status">Loading…</div></div><button class="btn" id="ads-update">Update now</button></div>
+    <div class="row"><div style="width:100%"><div>Sites where the blocker is paused</div><div class="sub">Use the shield button next to the address to pause it for one site.</div><div id="ads-allow" class="chips"></div></div></div>
+    <div class="row"><div><div>Extensions with network rules</div><div class="sub" id="ads-ext">None. Extensions that use declarativeNetRequest (for example uBlock Origin Lite) are read automatically. Redirect and header rules are not supported.</div></div></div>
+  </section>
+  <section id="security" data-cat="privacy">
+    <h2>Security</h2>
+    <div class="row"><div><div>Always use secure connections (HTTPS-only)</div><div class="sub">Opens http:// addresses as https://. If a site does not support it you are warned and can choose to continue over http for that site.</div></div><input type="checkbox" class="tg" id="httpsOnly"></div>
+  </section>
+  <section id="permissions" data-cat="privacy">
+    <h2>Site permissions</h2>
+    <div class="row"><div><div>Camera, microphone, notifications and clipboard</div><div class="sub">Sites ask the first time. Your choice is remembered here, and also under the lock icon next to the address. Location, USB, MIDI and similar are always refused.</div></div><button class="btn" id="perm-reset">Reset all</button></div>
+    <div id="perm-list"></div>
+  </section>
+  <section id="cookies" data-cat="privacy">
+    <h2>Cookies from another browser</h2>
+    <div class="row"><div><div>Bring in your sign-ins</div><div class="sub">Copies the cookies of sites you are signed in to (Google by default) from Chrome, Edge, Brave, Safari or Firefox. Use it when a site such as Google AI Studio refuses to sign in here but works in your other browser. Cookies let a site treat Sodium as you, so only do this on a computer you trust.</div></div></div>
+    <div class="row"><span>Browser</span><select id="ck-browser" class="sel"></select></div>
+    <div class="row"><span>Profile</span><select id="ck-profile" class="sel"></select></div>
+    <div class="row"><span>Which sites</span><select id="ck-scope" class="sel"><option value="google">Google sign-in only</option><option value="custom">Sites I type</option><option value="all">All sites</option></select></div>
+    <div class="row" id="ck-domrow" hidden><input id="ck-domains" class="txt" placeholder="example.com, github.com" autocomplete="off" spellcheck="false"></div>
+    <div class="row"><div><div>Also for sidebar apps and other workspaces</div><div class="sub">Otherwise the cookies go to the main logins only (tabs, and workspaces that share logins).</div></div><input type="checkbox" class="tg" id="ck-all"></div>
+    <div class="row"><div><div>Keep linked</div><div class="sub">Imports again each time Sodium starts, so the sign-ins stay in step with that browser. Chrome, Edge and Brave ask for keychain access each time unless you choose Always Allow.</div></div><input type="checkbox" class="tg" id="ck-link"></div>
+    <div class="row addrow"><button class="btn" id="ck-import">Import now…</button><button class="btn" id="ck-file">From a file…</button></div>
+    <div class="row"><div class="msg" id="ck-msg">A cookie file is a cookies.txt (Netscape) or the JSON export of a cookie extension such as Cookie-Editor. On Windows this is how to bring in Chrome's cookies, because Chrome there locks them.</div></div>
+  </section>
+  <section id="google" data-cat="privacy">
+    <h2>Google sites</h2>
+    <div class="row"><div><div>Google compatibility</div><div class="sub">Google's sign-in and AI Studio check that the browser looks like Chrome, and answer "The request is suspicious" when it does not. This makes Google's own sites see the usual Chrome details (the <code>window.chrome</code> object, no "Electron" brand). Google's sites are never slowed, frozen or ad-blocked either way. If AI Studio still refuses to create a project, right-click its tab &gt; <b>Open in default browser</b>, create the project or key there, and paste the key into Sodium.</div></div><input type="checkbox" class="tg" id="googleCompat"></div>
+  
+  
+    <div class="row"><div><div>Offer a Chrome window for AI Studio</div><div class="sub">When AI Studio refuses to work here, a button offers to open it in its own window of Chrome, Edge or Brave (with a separate profile for Sodium; sign in there once). Right-click any tab > "Open in a … app window" does the same for any page. (Safari-only Macs: use "Open in default browser".)</div></div><input type="checkbox" class="tg" id="googleHint"></div>
+  </section>
+  <section id="vpn" data-cat="network">
+    <h2>VPN</h2>
+    <div class="row"><div><div>Use the VPN</div><div class="sub">Sends every tab and sidebar app through a proxy server, like Opera's browser VPN (the button next to the summarizer does the same). While it is on, pages fail if the server stops working, instead of going around it.</div></div><input type="checkbox" class="tg" id="vpnOn"></div>
+    <div class="row"><span>Server</span><select id="vpnServer" class="sel"></select></div>
+    <div class="row"><div><div>Do not use it for local addresses</div><div class="sub">localhost and devices on your home network stay direct.</div></div><input type="checkbox" class="tg" id="vpnBypass"></div>
+    <div class="row"><div><div>Sodium does not provide servers</div><div class="sub">Add a proxy you have (socks5://host:1080 or http://host:8080), your own server, or use a program on this computer: Tor (listens on 127.0.0.1:9050) or Cloudflare WARP in proxy mode (127.0.0.1:40000). Both are listed below once they are running.</div></div><button class="btn" id="vpn-check">Check my IP</button></div>
+    <div id="vpn-list"></div>
+    <div class="row addrow"><input id="vpn-name" class="txt" placeholder="Name (optional)" autocomplete="off"><input id="vpn-url" class="txt" placeholder="socks5://host:1080" autocomplete="off" spellcheck="false"></div>
+    <div class="row addrow"><input id="vpn-user" class="txt" placeholder="User (if the proxy needs one)" autocomplete="off"><input id="vpn-pass" type="password" class="txt" placeholder="Password" autocomplete="off"><button class="btn" id="vpn-add">Add server</button></div>
+    <div class="row"><div class="msg" id="vpn-msg"></div></div>
+  </section>
+  <section id="dns" data-cat="network">
+    <h2>Secure DNS (for blocked sites)</h2>
+    <div class="row"><div><div>Secure DNS</div><div class="sub">If your network (school, work, ISP) blocks sites like claude.ai, it often does so through its DNS answers. Secure DNS asks an encrypted DNS service instead. <b>Automatic</b> tries it first and falls back to your network's DNS. <b>Always</b> uses only secure DNS (better for getting around blocks, but nothing loads if the service itself is blocked). <b>Constant</b> is Always plus backup providers: if the provider stops answering, Sodium switches to the next one by itself, and applies the setting again after sleep. It cannot get around blocks that cut the connection itself. For those you need a VPN.</div></div><select id="dnsMode" class="sel"><option value="off">Off (network DNS)</option><option value="automatic">Automatic</option><option value="secure">Always</option><option value="constant">Constant (always, with backups)</option></select></div>
+    <div class="row"><span>Provider</span><select id="dnsProvider" class="sel"><option value="cloudflare">Cloudflare (1.1.1.1)</option><option value="google">Google Public DNS</option><option value="quad9">Quad9</option><option value="adguard">AdGuard (no filtering)</option><option value="custom">Custom…</option></select></div>
+    <div class="row" id="dnsCustomRow" hidden><input id="dnsCustom" class="txt" placeholder="https://your-resolver.example/dns-query" spellcheck="false" autocomplete="off"></div>
+    <div class="row"><div><div>Test</div><div class="sub" id="dns-status">Looks up claude.ai with the settings above.</div></div><button class="btn" id="dns-test">Test now</button></div>
+  
+  </section>
+  <section id="perf" data-cat="performance">
+    <h2>Performance</h2>
+    <div class="row"><div><div>Unload idle tabs after</div><div class="sub">Background tabs you have not looked at free their memory and reload when you click them. Tabs playing audio are never unloaded.</div></div><select id="unload" class="sel"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="0">Never</option></select></div>
+    <div class="row"><div><div>Low-memory mode (experimental)</div><div class="sub">Shares processes between tabs and turns on Chromium's low-end mode. Uses less memory but may feel less smooth. Restart the browser after changing it.</div></div><input type="checkbox" class="tg" id="lowmem"></div>
+    <div class="row"><div><div>Freeze background tabs (experimental)</div><div class="sub">After 30 seconds out of view, a tab keeps its place but stops running scripts, which saves CPU and battery. Tabs playing audio are never frozen. Pages that rely on live connections may reconnect when you return.</div></div><input type="checkbox" class="tg" id="freeze"></div>
+    <div class="row"><div><div>Adaptive bandwidth</div><div class="sub">Like Twitch lowering quality when you are not watching: the tab you are looking at gets full speed, background tabs are slowed (about 250 KB/s), and everything is slowed more while the window is idle (minimized, unfocused for 30 s, or no keyboard/mouse for 3 min). Tabs playing sound and all tabs during a download are never slowed.</div></div><input type="checkbox" class="tg" id="adaptiveBw"></div>
+    <div class="row"><div><div>Spell check</div><div class="sub">Underlines misspelled words in text boxes. Turning it off saves a little memory. Applies to tabs opened afterwards.</div></div><input type="checkbox" class="tg" id="spell"></div>
+  
+  </section>
+  <section id="perfpanel" data-cat="performance">
+    <h2>Performance panel</h2>
+    <div class="row"><div><div>Right now</div><div class="sub" id="perf-live">Measuring…</div></div><div style="display:flex;gap:8px"><button class="btn" id="perf-free">Free memory</button><button class="btn" id="perf-refresh">Refresh</button></div></div>
+    <div class="row"><div><div>Memory limit</div><div class="sub">When Sodium uses more than this, the background tabs that were used longest ago are unloaded (never the tab you are on, tabs playing sound, pinned tabs, tabs kept loaded, or an open split view).</div></div><select id="ramLimit" class="sel"><option value="0">No limit</option><option value="2048">2 GB</option><option value="3072">3 GB</option><option value="4096">4 GB</option><option value="6144">6 GB</option><option value="8192">8 GB</option><option value="12288">12 GB</option><option value="16384">16 GB</option></select></div>
+    <div class="row"><div><div>Busy background tabs</div><div class="sub">A background tab that keeps a processor core busy for about a minute.</div></div><select id="hotAction" class="sel"><option value="off">Ignore</option><option value="warn">Warn me</option><option value="sleep">Put it to sleep</option></select></div>
+    <div class="row"><div><div>Network limits (Adaptive bandwidth must be on)</div><div class="sub">Download speed for background tabs, and for the tab you are on / background tabs while the window is idle. Tabs playing sound and downloads are never limited.</div></div></div>
+    <div class="row"><span>Background tabs</span><select id="netBg" class="sel nets"></select></div>
+    <div class="row"><span>Front tab, window idle</span><select id="netIdleFront" class="sel nets"></select></div>
+    <div class="row"><span>Background tabs, window idle</span><select id="netIdleBack" class="sel nets"></select></div>
+  </section>
+  <section id="passwords" data-cat="passwords">
+    <h2>Passwords, autofill and history</h2>
+    <div class="row"><div><div>Offer to save passwords</div><div class="sub">Saved passwords are encrypted with your computer's key store (macOS Keychain, Windows data protection).</div></div><input type="checkbox" class="tg" id="savepw"></div>
+    <div class="row"><div><div>Autofill saved passwords</div><div class="sub">Shows your saved logins under a login box. Nothing is filled until you click one.</div></div><input type="checkbox" class="tg" id="fillpw"></div>
+    <div class="row"><div><div>Autofill saved addresses and info</div><div class="sub">Fills name, email, phone and address when you click a matching form field.</div></div><input type="checkbox" class="tg" id="fillprof"></div>
+    <div class="row"><div><div>Save browsing history</div><div class="sub">Used for the history page and address bar suggestions.</div></div><input type="checkbox" class="tg" id="savehist"></div>
+    <div class="row"><span>Manage</span><div><button class="btn" id="open-pw">Passwords</button> <button class="btn" id="open-auth">Authenticator</button> <button class="btn" id="open-hist">History</button></div></div>
+  
+  </section>
+  <section id="ai" data-cat="ai">
+    <h2>AI assistant</h2>
+    <div class="row"><div><div>Provider</div><div class="sub">Gemini can also click buttons on the page for you (you approve each click). The others answer in text. Page text is sent to the provider you choose; with Ollama it stays on this computer.</div></div><select id="aiProvider" class="sel"><option value="gemini">Google Gemini</option><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI or compatible</option><option value="ollama">Ollama (on this computer)</option></select></div>
+    <div class="row" id="ai-keyrow"><div><div id="ai-keylabel">API key</div><div class="sub" id="ai-status">Checking…</div><div class="sub" id="ai-keyhelp"></div></div></div>
+    <div class="row" id="ai-keyinput"><input type="password" id="ai-key" class="txt" placeholder="API key" autocomplete="off" spellcheck="false"><button class="btn" id="ai-getkey">Get a key</button><button class="btn" id="ai-save">Save</button><button class="btn" id="ai-clear">Remove</button></div>
+    <div class="row" id="ai-gemrow"><span>Model</span><select id="aiModel" class="sel"><option value="gemini-3.8-flash">Gemini 3.8 Flash (smartest)</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (fastest, cheapest)</option></select></div>
+    <div class="row" id="ai-modelrow"><span>Model</span><input id="aiModelText" class="txt" autocomplete="off" spellcheck="false"></div>
+    <div class="row" id="ai-baserow"><span>Server address</span><input id="aiBase" class="txt" autocomplete="off" spellcheck="false" placeholder="https://..."></div>
+    <div class="row"><div><div>Tab commands</div><div class="sub">Open the command palette (Ctrl/Cmd+K) and type "AI": <b>group my tabs by topic</b> and <b>summarize my open tabs</b> work with any provider.</div></div></div>
+  </section>
+  <section id="terminal" data-cat="terminal">
+    <h2>Terminal</h2>
+    <div class="row"><div><div>Start with</div><div class="sub">Pi (the minimal terminal coding agent), opencode, or just a normal shell. Pi and opencode offer to install themselves if they are missing; Pi also offers its popular extensions and Playwright. Quit the agent to land in a normal shell. Takes effect the next time the terminal starts (press Restart in it).</div></div><select id="termagent" class="sel"><option value="pi">Pi</option><option value="opencode">opencode</option><option value="shell">Plain shell</option></select></div>
+  
+  </section>
+  <section id="logins" data-cat="workspaces">
+    <h2>Logins and workspaces</h2>
+    <div class="row"><div><div>Keep workspaces logged in with each other</div><div class="sub"><b>On:</b> sign in once and you are signed in in every workspace. <b>Off:</b> every workspace keeps its own logins, like separate profiles (workspace 1 keeps your current logins; the others start signed out). Pages open in a workspace whose logins changed reload. Extensions only run in the main logins, so not in the other workspaces.</div></div><input type="checkbox" class="tg" id="shareWs"></div>
+    <div class="row"><div><div>Keep sidebar apps logged in with the current workspace</div><div class="sub"><b>On:</b> sidebar apps (Discord, Gmail, Claude…) use the same logins as the tabs of the workspace you are in, and follow you when you switch workspace. <b>Off:</b> each app keeps a login of its own. Switching reloads the apps that change.</div></div><input type="checkbox" class="tg" id="appsFollow"></div>
+  
+  </section>
+  <section id="extprof" data-cat="workspaces">
+    <h2>Extensions and profiles</h2>
+    <div class="row"><div><div>Chrome Web Store extensions</div><div class="sub">Install extensions from the Chrome Web Store. Support is partial, so some extensions will not work.</div></div><button class="btn" id="open-ext">Extensions</button></div>
+    <div class="row"><div><div>Profiles</div><div class="sub">Separate logins, tabs, groups and settings for each person or purpose.</div></div><button class="btn" id="open-prof">Profiles</button></div>
+  
+  </section>
+  <section id="shortcuts" data-cat="shortcuts">
+    <h2>Keyboard shortcuts</h2>
+    <div class="row"><div><div>Change a shortcut</div><div class="sub">Click a shortcut, then press the new keys. Backspace removes it, Escape cancels.</div></div><button class="btn" id="sc-reset-all">Reset all</button></div>
+    <div id="sc-list"></div>
+  </section>
+  <section id="gestures" data-cat="shortcuts">
+    <h2>Mouse gestures</h2>
+    <div class="row"><div><div>Mouse gestures</div><div class="sub">Hold the right mouse button and drag: left = back, right = forward, up = reload, down = new tab, down then right = close tab, down then left = reopen closed tab. Windows and Linux only.</div></div><input type="checkbox" class="tg" id="gestures"></div>
+  </section>
+  <section id="backup" data-cat="backup">
+    <h2>Backup and restore</h2>
+    <div class="row"><div><div>Back up everything to a file</div><div class="sub">Settings, bookmarks, groups, site permissions, saved logins and optionally history, in one file protected by your passphrase. Tabs open right now are not included.</div></div></div>
+    <div class="row addrow"><input id="bk-pass" type="password" class="txt" placeholder="Passphrase (6 or more characters)" autocomplete="off"><label class="chk"><input type="checkbox" id="bk-history"> include history</label></div>
+    <div class="row addrow"><button class="btn" id="bk-export">Save backup…</button><button class="btn" id="bk-import">Restore from backup…</button></div>
+    <div class="row"><div class="msg" id="bk-msg">Restoring merges with what is here (nothing is deleted).</div></div>
+  </section>
+  <section id="sync" data-cat="backup">
+    <h2>Sync between computers</h2>
+    <div class="row"><div><div>Sync folder</div><div class="sub" id="sync-status">Off. Pick a folder that your computers share (Dropbox, iCloud Drive, OneDrive, a USB drive). Sodium keeps one encrypted file in it up to date and offers to import newer data from another computer.</div></div></div>
+    <div class="row addrow"><input id="sync-pass" type="password" class="txt" placeholder="Passphrase (same on every computer)" autocomplete="off"><button class="btn" id="sync-enable">Choose folder and turn on</button></div>
+    <div class="row addrow"><button class="btn" id="sync-now">Save now</button><button class="btn" id="sync-disable">Turn off</button></div>
+  </section>
+  <section id="updates" data-cat="about">
+    <h2>Updates</h2>
+    <div class="row"><div><div>Sodium <span id="ver"></span></div><div class="sub" id="upd-status">Checks GitHub for a newer version. If there is one, it is downloaded and installed, and Sodium relaunches by itself.</div></div><button class="btn" id="upd-check">Check for updates</button></div>
+  
+  </section>
+  <section id="default" data-cat="about">
+    <h2>Default browser</h2>
+    <div class="row"><div><div>Make Sodium your default browser</div><div class="sub" id="def-status">Checking…</div></div><button class="btn" id="def-btn">Set as default</button></div>
+  
+  </section>
+  <section id="aboutapp" data-cat="about">
+    <h2>Troubleshooting</h2>
+    <div class="row"><div><div>Logs and crash reports</div><div class="sub">Sodium keeps a log file and saves crash reports on this computer. Nothing is sent anywhere.</div></div><button class="btn" id="open-logs">Open the log folder</button></div>
+    <div class="row"><div><div>Diagnostic information</div><div class="sub" id="diag-text">Versions and settings summary, to paste into a bug report.</div></div><button class="btn" id="copy-diag">Copy</button></div>
+  </section>
+    <div id="sx-none" hidden>No settings match your search.</div>
+  </div>
+</div>
+<script src="settings.js"></script>
+<script src="settings2.js"></script>
+</body>
+</html>

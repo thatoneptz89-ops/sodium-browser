@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Sodium</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="winctl"></div>
+  <div id="tabs"></div>
+  <button class="icon-btn" id="btn-newtab" title="New tab"></button>
+  <button class="icon-btn" id="btn-tabsearch" title="Search tabs"></button>
+  <div id="drag"></div>
+</header>
+<div id="body">
+  <aside id="sidebar">
+    <div id="ws"></div>
+    <div class="sep"></div>
+    <div id="apps"></div>
+    <div class="grow"></div>
+    <button class="sb-btn" id="btn-history" title="History"></button>
+    <button class="sb-btn" id="btn-passwords" title="Passwords"></button>
+    <button class="sb-btn" id="btn-memory" title="Memory"></button>
+    <button class="sb-btn" id="btn-terminal" title="Terminal"></button>
+    <button class="sb-btn" id="btn-console" title="Console"></button>
+    <button class="sb-btn" id="btn-sbsettings" title="Sidebar settings"></button>
+    <button class="sb-btn" id="btn-settings" title="Settings"></button>
+  </aside>
+  <aside id="vtabs" hidden>
+    <div id="vt-head"><button class="icon-btn" id="vt-compact" title="Collapse or expand the tab column"></button></div>
+    <div id="vt-list"></div>
+  </aside>
+  <main id="main">
+    <div id="toolbar">
+      <button class="icon-btn" id="btn-back" title="Back"></button>
+      <button class="icon-btn" id="btn-fwd" title="Forward"></button>
+      <button class="icon-btn" id="btn-reload" title="Reload"></button>
+      <div id="omnibox">
+        <button class="icon-btn" id="btn-site" title="Site information and permissions"></button>
+        <span id="chip" hidden>✦ Gemini</span>
+        <input id="addr" spellcheck="false" autocomplete="off" placeholder="Search Google or type a URL">
+        <button class="icon-btn" id="btn-shield" title="Ad blocker"></button>
+        <button class="icon-btn" id="btn-star" title="Bookmark this page"></button>
+      </div>
+      <button class="icon-btn" id="btn-vpn" title="VPN"></button>
+      <button class="icon-btn" id="btn-summarize" title="Summarize this page (Ctrl/Cmd+Shift+Y)"></button>
+      <button class="icon-btn" id="btn-downloads" title="Downloads"></button>
+      <button class="icon-btn" id="btn-ext" title="Extensions"></button>
+      <button id="btn-profile" class="avatar" title="Profile"></button>
+      <button id="btn-update" hidden></button>
+    </div>
+    <div id="bookmarks"></div>
+    <div id="findbar" hidden>
+      <input id="find-input" placeholder="Find in page" spellcheck="false">
+      <span id="find-count"></span>
+      <button class="icon-btn" id="find-prev" title="Previous"></button>
+      <button class="icon-btn" id="find-next" title="Next"></button>
+      <button class="icon-btn" id="find-close" title="Close"></button>
+    </div>
+    <div id="content"></div>
+  </main>
+</div>
+<div id="updmodal" hidden>
+  <div class="upd-card" role="dialog" aria-modal="true" aria-labelledby="upd-title">
+    <div class="upd-head"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><b id="upd-title">Update available</b></div>
+    <div class="upd-body">
+      <div class="upd-ver"><span class="new" id="upd-new"></span><span class="cur" id="upd-cur"></span></div>
+      <div class="upd-notes" id="upd-notes" hidden></div>
+      <div class="upd-prog" id="upd-prog" hidden><i id="upd-bar"></i></div>
+      <div class="upd-status" id="upd-status"></div>
+    </div>
+    <div class="upd-actions"><button class="upd-btn" id="upd-later">Later</button><button class="upd-btn primary" id="upd-go">Update</button></div>
+  </div>
+</div>
+<div id="tabsearch" hidden>
+  <div class="ts-box">
+    <input id="ts-input" placeholder="Search open tabs" spellcheck="false" autocomplete="off">
+    <div id="ts-list"></div>
+  </div>
+</div>
+<div id="palette" hidden>
+  <div class="ts-box">
+    <input id="pal-input" placeholder="Type a command, tab, bookmark or address.  &gt; actions   @ tabs" spellcheck="false" autocomplete="off">
+    <div id="pal-list"></div>
+  </div>
+</div>
+<div id="toasts"></div>
+<script src="ui.js"></script>
+</body>
+</html>
