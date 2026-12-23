@@ -17,6 +17,10 @@ jobs:
 
     runs-on: ${{ matrix.os }}
 
+    defaults:
+      run:
+        working-directory: sodium
+
     steps:
       - uses: actions/checkout@v6
 
@@ -35,10 +39,10 @@ jobs:
           name: sodium-${{ matrix.os }}
           if-no-files-found: error
           path: |
-            dist/*.exe
-            dist/*.dmg
-            dist/latest*.yml
-            dist/*.blockmap
+            sodium/dist/*.exe
+            sodium/dist/*.dmg
+            sodium/dist/latest*.yml
+            sodium/dist/*.blockmap
 
   # one job creates the release, so the Windows and macOS builds cannot race each other to create it
   release:
