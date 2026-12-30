@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, self-hosted]
 
     runs-on: ${{ matrix.os }}
 
@@ -44,7 +44,7 @@ jobs:
             sodium/dist/latest*.yml
             sodium/dist/*.blockmap
 
-  # one job creates the release, so the Windows and macOS builds cannot race each other to create it
+  # one job creates the release, so the two builds cannot race each other to create it
   release:
     needs: build
     if: github.ref_type == 'tag'
@@ -59,6 +59,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
           fail_on_unmatched_files: true
           files: |
             dist/*.exe
